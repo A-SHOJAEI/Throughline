@@ -1,0 +1,71 @@
+name: Release
+
+# E3 release automation: on a semver tag, gate on the full CI + reproducibility, build the docs + SBOM +
+# distributions, build & push the container images, and publish a GitHub Release with the changelog. PyPI
+# publish uses trusted publishing (OIDC). Nothing publishes unless the gating jobs pass.
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write          # create the GitHub Release
+  packages: write          # push images to GHCR
+  id-token: write          # PyPI trusted publishing (OIDC)
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - run: pip install -e ".[dev]"
+      - name: Functional suite (the release gate)
+        run: pytest -m "not slow" -p no:faulthandler
+
+  publish:
+    needs: gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install build cyclonedx-bom mkdocs-material
+      - name: Reproducible EVIDENCE + manifest (must pass)
+        run: |
+          pip install -e ".[dev]"
+          python scripts/build_evidence.py
+          python scripts/reproducibility.py
+      - name: Build distributions (clean dist/ — only wheels/sdist for PyPI)
+        run: python -m build
+      - name: Build SBOM + docs (into out/, NOT dist/)
+        run: |
+          mkdir -p out
+          python -m cyclonedx_py environment "$(python -c 'import sys;print(sys.prefix)')" \
+            --pyproject pyproject.toml --output-reproducible --output-format JSON -o out/sbom-python.cdx.json
+          mkdocs build -d out/site
+      - name: Publish to PyPI (trusted publishing)
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist/      # contains only *.whl / *.tar.gz
+          skip-existing: true
+      - name: Build & push container images (GHCR)
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+          docker build -f Dockerfile -t ghcr.io/${{ github.repository }}/api:${{ github.ref_name }} .
+          docker build -f ui/Dockerfile -t ghcr.io/${{ github.repository }}/ui:${{ github.ref_name }} ui
+          docker push ghcr.io/${{ github.repository }}/api:${{ github.ref_name }}
+          docker push ghcr.io/${{ github.repository }}/ui:${{ github.ref_name }}
+      - name: GitHub Release (changelog + SBOM + dists)
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dist/*.whl
+            dist/*.tar.gz
+            out/sbom-python.cdx.json

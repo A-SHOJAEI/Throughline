@@ -1,0 +1,7 @@
+# Bulk public-data clouds are fetched locally (see SOURCES.md), never committed wholesale.
+*.ply
+*.pcd
+*.npy
+*.bin
+# SOURCES.md (and any explicitly force-added, license-cleared slice) stays tracked.
+!SOURCES.md

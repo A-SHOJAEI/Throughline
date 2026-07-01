@@ -1,0 +1,14 @@
+Throughline — generative construction scheduling & project-controls platform
+Copyright (c) 2026 Alireza Shojaei (Virginia Tech)
+
+This software is licensed under the PolyForm Noncommercial License 1.0.0 (see LICENSE):
+free for noncommercial use; COMMERCIAL USE BY SEPARATE LICENSE ONLY — contact
+Alireza Shojaei <shojaei@vt.edu>.
+
+Third-party components retain their own licenses. In particular this project uses MPXJ
+(GNU LGPL) at arm's length via the `mpxj` Python package + a JRE — MPXJ is not modified
+or statically linked; it is invoked as a separate library. Other dependencies (e.g.
+Pointcept, timm, FastAPI, OR-Tools) are under their respective open-source licenses.
+
+Datasets referenced by the model cards are distributed by their authors under their own
+licenses and are not redistributed here.

@@ -1,0 +1,36 @@
+name: CodeQL
+
+# D2 SAST — GitHub CodeQL semantic analysis for the Python engine/API and the TypeScript/React UI.
+# Findings surface in the repo's Security tab; the security-extended + security-and-quality query suites
+# cover injection, auth, path-traversal, and unsafe-deserialization patterns.
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 2"   # weekly, offset from the dependency lane
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write
+      actions: read
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [python, javascript-typescript]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: ${{ matrix.language }}
+          queries: security-extended,security-and-quality
+      - name: Autobuild
+        uses: github/codeql-action/autobuild@v3
+      - name: Analyze
+        uses: github/codeql-action/analyze@v3
+        with:
+          category: "/language:${{ matrix.language }}"

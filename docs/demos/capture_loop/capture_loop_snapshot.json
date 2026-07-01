@@ -1,0 +1,122 @@
+{
+  "project": "Demo Tower \u2014 Structural Frame",
+  "data_date": "2026-06-01",
+  "detect_engine": "capture.detect (open3d)",
+  "baseline_finish_offset_wd": 50,
+  "scan": {
+    "provenance": "capture://demo-tower/2026-06-30/scan-007",
+    "elements": [
+      "COL-Z1",
+      "COL-Z2",
+      "COL-Z3",
+      "COL-Z4-1",
+      "COL-Z4-2",
+      "COL-Z4-3",
+      "COL-Z4-4",
+      "COL-Z4-5"
+    ]
+  },
+  "detections": {
+    "COL-Z1": {
+      "zone": "Z1",
+      "state": "verified-acceptable",
+      "coverage": 0.991,
+      "quality": 1.0,
+      "defect_class": null
+    },
+    "COL-Z2": {
+      "zone": "Z2",
+      "state": "verified-acceptable",
+      "coverage": 0.981,
+      "quality": 1.0,
+      "defect_class": null
+    },
+    "COL-Z3": {
+      "zone": "Z3",
+      "state": "installed-but-defective",
+      "coverage": 0.981,
+      "quality": 0.4,
+      "defect_class": "crack"
+    },
+    "COL-Z4-1": {
+      "zone": "Z4",
+      "state": "verified-acceptable",
+      "coverage": 0.969,
+      "quality": 1.0,
+      "defect_class": null
+    },
+    "COL-Z4-2": {
+      "zone": "Z4",
+      "state": "verified-acceptable",
+      "coverage": 0.96,
+      "quality": 1.0,
+      "defect_class": null
+    },
+    "COL-Z4-3": {
+      "zone": "Z4",
+      "state": "verified-acceptable",
+      "coverage": 0.951,
+      "quality": 1.0,
+      "defect_class": null
+    },
+    "COL-Z4-4": {
+      "zone": "Z4",
+      "state": "not-detected",
+      "coverage": 0.201,
+      "quality": 0.0,
+      "defect_class": null
+    },
+    "COL-Z4-5": {
+      "zone": "Z4",
+      "state": "not-detected",
+      "coverage": 0.179,
+      "quality": 0.0,
+      "defect_class": null
+    }
+  },
+  "zone4_pct_from_scan": 0.6,
+  "progress_review_queue": 1,
+  "rework": {
+    "proposed_and_queued": 1,
+    "approved": 1,
+    "proposals": [
+      {
+        "activity": "Z3",
+        "element": "COL-Z3",
+        "defect": "crack",
+        "rework_fraction": 0.6,
+        "state": "approved",
+        "model": "capture2d-defect-s2ds-v1"
+      }
+    ]
+  },
+  "reforecast": {
+    "p50_before_wd": 51.0,
+    "p80_before_wd": 52.0,
+    "p50_after_rework_wd": 52.0,
+    "p80_after_rework_wd": 53.0,
+    "rework_slip_wd": 1,
+    "changed_activities": [
+      "Z1",
+      "Z2",
+      "Z3",
+      "Z4",
+      "Z5"
+    ],
+    "forecast_only": true
+  },
+  "narrative": {
+    "status": "awaiting_approval",
+    "validation_ok": true,
+    "sections": [
+      "summary",
+      "cause",
+      "evidence"
+    ]
+  },
+  "invariants": {
+    "baseline_untouched": true,
+    "rework_always_human_gated": true,
+    "llm_authored_schedule": false
+  }
+}

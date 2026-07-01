@@ -1,0 +1,33 @@
+{
+  "eval": "dacl10k-eval",
+  "model_family": "capture2d-defect (dacl10k branch — breadth/vocabulary evidence, NOT a pinned registry model)",
+  "mean_iou": 0.4758,
+  "config": {
+    "ensemble": "weighted blend DINOv3-L : EVA-02-L : ConvNeXt-L = 3 : 2 : 1, UPerNet heads, multi-scale TTA [0.75, 1.0, 1.25]",
+    "deployable_single_model": "DINOv3-L UPerNet (single forward pass) = 0.4649 mIoU",
+    "framework": "PyTorch (timm + mmseg-style UPerNet)",
+    "dataset": "dacl10k v2 — bridge-inspection multi-label defect segmentation",
+    "dataset_ref": "Flotzinger et al., WACV 2024 (dacl10k challenge)",
+    "split": "dacl10k public validation (975 imgs)",
+    "num_classes": 19,
+    "task": "multi-label per-pixel segmentation (a pixel may carry several defect labels)",
+    "threshold": 0.5,
+    "metric_def": "smp IoU per class (eps=1e-7, thr=0.5), mean over 19 classes"
+  },
+  "comparison": {
+    "ours_ensemble": 0.4758,
+    "ours_single_dinov3": 0.4649,
+    "published_baseline": {"method": "FPN+EfficientNet-B4+aux (Flotzinger et al., WACV 2024)", "val_miou": 0.414},
+    "closed_challenge_sota": {"method": "Sheoran ConvNeXt-L+EVA-02-L ensemble (WACVW 2024)", "miou": 0.51, "split": "Testfinal (server-scored, now closed)"},
+    "delta_vs_baseline": 0.062,
+    "classes_improved_vs_baseline": "17 of the 18 classes shared with the published baseline improved (dacl10k-v2 carries 19 classes total; the baseline reports 18)"
+  },
+  "per_class_iou_equalweight_ensemble": {
+    "Crack": 0.299, "ACrack": 0.526, "Wetspot": 0.310, "Efflorescence": 0.413, "Rust": 0.505,
+    "Rockpocket": 0.106, "Hollowareas": 0.640, "Cavity": 0.147, "Spalling": 0.463, "Graffiti": 0.652,
+    "Weathering": 0.447, "Restformwork": 0.456, "ExposedRebars": 0.455, "Bearing": 0.757, "EJoint": 0.704,
+    "Drainage": 0.707, "PEquipment": 0.779, "JTape": 0.490, "WConccor": 0.128
+  },
+  "honesty": "0.4758 is the best weighted-blend validation mIoU: it BEATS the published dacl10k baseline (0.414) by +0.062 on 17/18 comparable classes, but is SHORT of the closed-challenge SOTA 0.51. This is breadth/vocabulary evidence — it shows the defect approach generalizes to bridge/infrastructure defects (exposed rebar, cavities, efflorescence) and supplies the dacl10k branch of the defect taxonomy. It is NOT claimed as a dacl10k SOTA beat, and is NOT a pinned/shipped registry model (the deployable single model is 0.4649).",
+  "metric": "dacl10k public-val multi-label mean IoU over 19 classes (thr 0.5)"
+}

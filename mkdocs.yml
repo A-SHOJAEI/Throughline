@@ -1,0 +1,30 @@
+site_name: Throughline
+site_description: Open-source, claims-grade AI construction scheduling & project controls
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - content.code.copy
+    - toc.integrate
+markdown_extensions:
+  - admonition
+  - tables
+  - pymdownx.superfences
+  - toc:
+      permalink: true
+nav:
+  - Home: index.md
+  - Getting started: getting-started.md
+  - Honesty rules: honesty.md
+  - Evidence (validated numbers): reports/EVIDENCE.md
+  - Roadmap: ../ROADMAP.md
+  - Reality-capture loop demo: demos/capture_loop/README.md
+  - Architecture decisions (ADRs):
+      - Baseline immutability: adr/0001-baseline-immutability.md
+      - Defect → human-gated rework: adr/0013-defect-quality-rework.md
+      - License (PolyForm Noncommercial): adr/0014-relicense-polyform-noncommercial.md
+  - Security:
+      - Data protection: security/data-protection.md
+  - Datasets & provenance: datasets/SOURCES.md
+  - GPU training (hand-off): ../GPU_TRAINING.md
+# `pip install mkdocs-material && mkdocs serve` to preview; `mkdocs build` is wired into the docs CI/release.

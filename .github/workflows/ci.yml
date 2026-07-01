@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  # Functional suite with coverage. Benchmarks run here too, but their wall-clock asserts are
+  # gated off under the coverage tracer (see tests/**/test_benchmark.py::_under_coverage); the
+  # dedicated job below is what actually enforces the perf budgets.
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"   # MPXJ importer needs a JRE 11+ (org.mpxj via JPype1)
+      - run: pip install -e ".[dev]"
+      - name: Tests + coverage (Docker provides the ephemeral Postgres via testcontainers)
+        run: pytest -m "not slow" --cov=scheduling_platform --cov-report=term-missing -p no:faulthandler
+
+  # Perf budgets — run WITHOUT coverage so the wall-clock assertions are active and fail on
+  # regression. (Under coverage the tracer ~2x's runtime, so the asserts are skipped there.)
+  benchmarks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - run: pip install -e ".[dev]"
+      - name: Benchmarks (no coverage — budgets enforced)
+        run: pytest -m benchmark -p no:faulthandler

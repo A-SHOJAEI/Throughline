@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.hypothesis/
+.coverage
+htmlcov/
+.ruff_cache/
+
+# Env / secrets
+.env
+*.local
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+
+# Claude Code machine-local auto memory (do not commit)
+.claude/MEMORY.md
+
+# Large reality-capture artifacts (keep small fixtures; ignore big point clouds)
+*.las
+*.laz
+*.e57
+*.ply
+tests/fixtures/large/
+
+# Large vendored fixture clones (~300 MB total; NOT committed — regenerate with the
+# `git clone --depth 1` commands in docs/specs/import-mpxj.md / Step 0).
+tests/fixtures/mpxj-samples/
+tests/fixtures/ifc/
+
+# Phase G: trained weights ship via Git LFS / release attachments, not committed raw (E2).
+docs/models/**/*.pt
+
+# Reference papers (not repo content)
+/*.pdf
+
+# generated report package (regenerable via scripts/build_gallery.py; office binaries don't render on GitHub)
+docs/demos/gallery/reports/
+
+# dev tooling — kept in the working dir, not shipped publicly (relicense cleanup)
+.claude/
+CLAUDE.md

@@ -1,0 +1,9 @@
+<svg width="232" height="48" viewBox="0 0 232 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Throughline">
+  
+  <line x1="5" y1="24" x2="34" y2="24" stroke="#2A6FDB" stroke-width="2.5" stroke-linecap="round"></line>
+  <circle cx="5" cy="24" r="3.25" fill="#ffffff" stroke="#2A6FDB" stroke-width="2.5"></circle>
+  <circle cx="18.5" cy="24" r="4.25" fill="#2A6FDB"></circle>
+  <rect x="30.5" y="20.5" width="6.4" height="6.4" rx="1" transform="rotate(45 33.7 24)" fill="#2A6FDB"></rect>
+  
+  <text x="52" y="31" font-family="&#39;IBM Plex Sans&#39;, sans-serif" font-size="23" font-weight="600" letter-spacing="-0.3" fill="#1e262e">Throughline</text>
+</svg>

@@ -1,0 +1,39 @@
+# capture3d-real-v1 — Sonata/PTv3 / S3DIS Area-5 training log (condensed)
+# Source: exp/s3dis/sonata-ft-4090/train.log (315085 lines); RTX 4090; started 2026-06-10 13:23.
+# Backbone PT-v3m2 (Pointcept, 124.8M params) initialized from Sonata SSL weights (weights/sonata.pth),
+# fine-tuned. batch 2 x grad-accum 12 (effective 24), AdamW lr 0.002 / backbone 2e-4 OneCycle,
+# in_channels=9 (coord+color+normal), grid 0.02. 100 eval cycles (eval every 100 of 3000 epochs).
+
+## Initialization
+=> Loading checkpoint & weight ...  Loading weight at: weights/sonata.pth   (Sonata SSL pretrain)
+Num params: 124793693
+
+## Best-validation-mIoU curve (S3DIS Area-5, single-crop val)
+# The Sonata pretrain starts strong; best is reached early and is the saved model_best.pth.
+  Area-5 mIoU (epoch 100, first eval) -> 0.7345
+  Best validation mIoU updated to     -> 0.7345   (2026-06-10 14:22)
+  Area-5 mIoU (best epoch)            -> 0.7384
+  Best validation mIoU updated to     -> 0.7384   (2026-06-10 19:07)  <-- saved model_best.pth
+# Subsequent eval cycles hovered 0.70-0.73 and never beat 0.7384 (e.g. 0.7033, 0.7328, 0.7273, ... 0.7332
+# at the final epoch); training ran the full 3000-epoch budget to 2026-06-14 12:31.
+
+## Best-model Area-5 eval (mIoU 0.7384)  [2026-06-10 19:07:22, evaluator.py]
+Val result: mIoU/macroF1/mAcc/mPrecision/allAcc 0.7384/0.8151/0.8017/0.8322/0.9173.
+Class_0-ceiling Metrics: IoU=0.9460, accuracy=0.9649, precision=0.9798, F1=0.9723
+Class_1-floor Metrics: IoU=0.9812, accuracy=0.9879, precision=0.9931, F1=0.9905
+Class_2-wall Metrics: IoU=0.8663, accuracy=0.9551, precision=0.9031, F1=0.9284
+Class_3-beam Metrics: IoU=0.0000, accuracy=0.0000, precision=0.0000, F1=0.0000
+Class_4-column Metrics: IoU=0.5402, accuracy=0.6525, precision=0.7583, F1=0.7015
+Class_5-window Metrics: IoU=0.6576, accuracy=0.6922, precision=0.9294, F1=0.7934
+Class_6-door Metrics: IoU=0.7791, accuracy=0.8921, precision=0.8601, F1=0.8758
+Class_7-table Metrics: IoU=0.7988, accuracy=0.8712, precision=0.9057, F1=0.8881
+Class_8-chair Metrics: IoU=0.9210, accuracy=0.9700, precision=0.9480, F1=0.9589
+Class_9-sofa Metrics: IoU=0.8653, accuracy=0.9033, precision=0.9536, F1=0.9278
+Class_10-bookcase Metrics: IoU=0.7994, accuracy=0.8937, precision=0.8833, F1=0.8885
+Class_11-board Metrics: IoU=0.8113, accuracy=0.8883, precision=0.9035, F1=0.8958
+Class_12-clutter Metrics: IoU=0.6332, accuracy=0.7515, precision=0.8008, F1=0.7754
+<<<<<<<<<<<<<<<<< End Evaluation <<<<<<<<<<<<<<<<<
+Currently Best mIoU: 0.7384
+# NOTE: a separate TTA (SemSegTester) pass was started post-training but did NOT complete in the log;
+# no TTA number is claimed. The shipped 0.7384 is single-crop validation (apples-to-apples with the
+# from-scratch PTv3-m1 run exp/s3dis/ptv3-s3dis-4090-v1 = 0.6926, which this supersedes).

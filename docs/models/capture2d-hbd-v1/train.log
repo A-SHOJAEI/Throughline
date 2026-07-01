@@ -1,0 +1,44 @@
+[2026-06-07 22:49:00] config: backbone=deeplabv3_resnet50 pretrained=True epochs=30 lr=0.0001 batch=8 image_size=512 device=cuda seed=0
+[2026-06-07 22:49:00] data: 2353 train images, 302 eval images, 9 classes (background, Wall, Window, Door, Ceiling, Column, Beam, Floor, Roof)
+[2026-06-07 22:50:56] epoch 1/30  train_loss=1.3798
+[2026-06-07 22:52:56] epoch 2/30  train_loss=0.9765
+[2026-06-07 22:54:57] epoch 3/30  train_loss=0.8643
+[2026-06-07 22:56:57] epoch 4/30  train_loss=0.7761
+[2026-06-07 22:58:57] epoch 5/30  train_loss=0.7065
+[2026-06-07 23:00:57] epoch 6/30  train_loss=0.6477
+[2026-06-07 23:02:55] epoch 7/30  train_loss=0.5999
+[2026-06-07 23:04:54] epoch 8/30  train_loss=0.5363
+[2026-06-07 23:06:55] epoch 9/30  train_loss=0.4850
+[2026-06-07 23:08:57] epoch 10/30  train_loss=0.4426
+[2026-06-07 23:10:56] epoch 11/30  train_loss=0.3945
+[2026-06-07 23:12:55] epoch 12/30  train_loss=0.3558
+[2026-06-07 23:14:57] epoch 13/30  train_loss=0.3349
+[2026-06-07 23:16:58] epoch 14/30  train_loss=0.3051
+[2026-06-07 23:18:58] epoch 15/30  train_loss=0.2899
+[2026-06-07 23:20:58] epoch 16/30  train_loss=0.2662
+[2026-06-07 23:22:58] epoch 17/30  train_loss=0.2393
+[2026-06-07 23:24:56] epoch 18/30  train_loss=0.2332
+[2026-06-07 23:26:59] epoch 19/30  train_loss=0.2281
+[2026-06-07 23:29:00] epoch 20/30  train_loss=0.2055
+[2026-06-07 23:31:01] epoch 21/30  train_loss=0.1854
+[2026-06-07 23:33:02] epoch 22/30  train_loss=0.1767
+[2026-06-07 23:35:04] epoch 23/30  train_loss=0.1735
+[2026-06-07 23:37:04] epoch 24/30  train_loss=0.1645
+[2026-06-07 23:39:07] epoch 25/30  train_loss=0.1527
+[2026-06-07 23:41:09] epoch 26/30  train_loss=0.1581
+[2026-06-07 23:43:11] epoch 27/30  train_loss=0.1552
+[2026-06-07 23:45:15] epoch 28/30  train_loss=0.1448
+[2026-06-07 23:47:16] epoch 29/30  train_loss=0.1500
+[2026-06-07 23:49:16] epoch 30/30  train_loss=0.1684
+[2026-06-07 23:49:16] training done in 60.25 min; peak GPU mem (MB)=9587.1
+[2026-06-07 23:49:33] held-out test: mIoU=0.4291 acc=0.8122 macro_f1=0.5549
+[2026-06-07 23:49:33]   background   F1=0.7911  IoU=0.6544
+[2026-06-07 23:49:33]   Wall         F1=0.8646  IoU=0.7616
+[2026-06-07 23:49:33]   Window       F1=0.5193  IoU=0.3507
+[2026-06-07 23:49:33]   Door         F1=0.2006  IoU=0.1115
+[2026-06-07 23:49:33]   Ceiling      F1=0.7708  IoU=0.6270
+[2026-06-07 23:49:33]   Column       F1=0.3562  IoU=0.2167
+[2026-06-07 23:49:33]   Beam         F1=0.2502  IoU=0.1430
+[2026-06-07 23:49:33]   Floor        F1=0.8688  IoU=0.7680
+[2026-06-07 23:49:33]   Roof         F1=0.3727  IoU=0.2290
+[2026-06-07 23:49:33] wrote /media/alireza/D/phaseG/m3_hbd/run/capture2d-hbd-v1/metrics.json, /media/alireza/D/phaseG/m3_hbd/run/capture2d-hbd-v1/MODEL_CARD.md, /media/alireza/D/phaseG/m3_hbd/run/capture2d-hbd-v1/model.pt

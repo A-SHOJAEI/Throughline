@@ -1,0 +1,23 @@
+# Throughline Helm values. Postgres/Redis/Keycloak are expected as managed services (or subcharts);
+# this chart deploys the API + worker. Point oidc.jwksUrl at the cluster's IdP.
+image:
+  repository: ghcr.io/throughline/backend
+  tag: "0.1.0"
+  pullPolicy: IfNotPresent
+
+api:
+  replicas: 2
+  port: 8000
+
+worker:
+  replicas: 2
+
+env:
+  databaseUrl: ""        # TL_DATABASE_URL (postgresql+psycopg://...)
+  redisUrl: ""           # TL_REDIS_URL (redis://...)
+  importRoot: /data/imports
+
+oidc:
+  jwksUrl: ""            # TL_OIDC_JWKS_URL
+  issuer: ""             # TL_OIDC_ISSUER
+  audience: throughline-api

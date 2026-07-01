@@ -1,0 +1,67 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-api
+  labels: { app: throughline, component: api }
+spec:
+  replicas: {{ .Values.api.replicas }}
+  selector:
+    matchLabels: { app: throughline, component: api }
+  template:
+    metadata:
+      labels: { app: throughline, component: api }
+    spec:
+      containers:
+        - name: api
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          args: ["api"]
+          ports:
+            - containerPort: {{ .Values.api.port }}
+          env:
+            - { name: TL_DATABASE_URL, value: "{{ .Values.env.databaseUrl }}" }
+            - { name: TL_REDIS_URL, value: "{{ .Values.env.redisUrl }}" }
+            - { name: TL_IMPORT_ROOT, value: "{{ .Values.env.importRoot }}" }
+            - { name: TL_OIDC_JWKS_URL, value: "{{ .Values.oidc.jwksUrl }}" }
+            - { name: TL_OIDC_ISSUER, value: "{{ .Values.oidc.issuer }}" }
+            - { name: TL_OIDC_AUDIENCE, value: "{{ .Values.oidc.audience }}" }
+          livenessProbe:
+            httpGet: { path: /healthz, port: {{ .Values.api.port }} }
+            initialDelaySeconds: 10
+          readinessProbe:
+            httpGet: { path: /readyz, port: {{ .Values.api.port }} }
+            initialDelaySeconds: 10
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-worker
+  labels: { app: throughline, component: worker }
+spec:
+  replicas: {{ .Values.worker.replicas }}
+  selector:
+    matchLabels: { app: throughline, component: worker }
+  template:
+    metadata:
+      labels: { app: throughline, component: worker }
+    spec:
+      containers:
+        - name: worker
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          args: ["worker"]
+          env:
+            - { name: TL_DATABASE_URL, value: "{{ .Values.env.databaseUrl }}" }
+            - { name: TL_REDIS_URL, value: "{{ .Values.env.redisUrl }}" }
+            - { name: TL_IMPORT_ROOT, value: "{{ .Values.env.importRoot }}" }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-api
+  labels: { app: throughline, component: api }
+spec:
+  selector: { app: throughline, component: api }
+  ports:
+    - port: 80
+      targetPort: {{ .Values.api.port }}

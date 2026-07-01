@@ -1,0 +1,163 @@
+[project]
+name = "scheduling-platform"
+version = "0.0.1"
+description = "AI construction scheduling & project-control platform"
+license = "PolyForm-Noncommercial-1.0.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.11"
+dependencies = [
+    "sqlalchemy>=2.0",
+    "alembic>=1.13",
+    "psycopg[binary]>=3.1",
+    "networkx>=3.2",
+    "numpy>=1.26",
+    "python-dateutil>=2.9",
+]
+
+[project.optional-dependencies]
+import = [
+    # MPXJ is a Java library; the `mpxj` Python wrapper drives it via JPype and needs a JRE 11+.
+    # mpxj 16.x uses the `org.mpxj` Java namespace (NOT `net.sf.mpxj`) — see docs/specs/import-mpxj.md.
+    # JPype1 is required at runtime but NOT declared by mpxj, so we pin it explicitly.
+    "mpxj>=16",
+    "JPype1>=1.5",
+    "ifcopenshell>=0.7",
+]
+optimize = [
+    # ADR 0003: OR-Tools CP-SAT for RCPSP/MRCPSP + resource leveling; pymoo for multi-objective
+    # Pareto (NSGA-II / NSGA-III). pymoo pulls scipy/pandas/matplotlib transitively.
+    "ortools>=9.10",
+    "pymoo>=0.6",
+]
+capture = [
+    # ADR 0004: integrate reality-capture, OWN the mapping. Open3D drives registration
+    # (voxel → FPFH → RANSAC global → point-to-plane ICP) and geometric coverage. It pulls a HEAVY
+    # transitive tree (dash/flask/plotly/jupyter for its viewer) — deliberately ISOLATED in this
+    # opt-in extra; the base/dev/api installs must NOT depend on it. Semantic class confirmation is a
+    # pluggable hook with a geometric default, so no SOTA-CV stack is pulled in (proprietary CV is
+    # year 2+, ADR 0004). The mapping module importorskips open3d, so a lean CI lane simply skips it.
+    "open3d>=0.18",
+]
+capture-ml = [
+    # Phase G CV training harness (ADR 0004). Pure-torch baseline now (3D PointNet segmenter on the
+    # synthetic-from-BIM corpus); scipy.cKDTree builds spatially-coherent kNN training blocks. Stronger
+    # backbones (Point Transformer V3 via pointcept, spconv/MinkowskiEngine sparse-conv, ultralytics YOLO,
+    # Mask2Former) + the GPU worker fold in here behind the same harness. CUDA wheels: install torch from
+    # the cu12x index (download.pytorch.org/whl/cu124) for the GPU lane. ISOLATED — base/CI never pulls it.
+    # Floor is >=2.7.1: torch <=2.6.0 carries 15 known CVEs (CVE-2025-3730 + PYSEC advisories), fixed in 2.7.x.
+    # pip-audit cannot resolve the +cuXXX local-version wheel against PyPI, so this version floor is the
+    # mitigation (the committed GPU baseline was trained on 2.6.0; a retrain re-pins via reproducibility --write).
+    "torch>=2.7.1",
+    "scipy>=1.11",
+]
+api = [
+    # Roadmap Phase 6: a FastAPI HTTP surface over the engine (auto OpenAPI 3.1); OIDC bearer auth
+    # via PyJWT. ASGI server for deployment; the in-house engine remains the only domain authority.
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "pyjwt[crypto]>=2.8",
+    # A2: durable async job queue on Redis Streams (ADR 0012).
+    "redis>=5",
+    # A7b: Prometheus metrics exposition.
+    "prometheus-client>=0.20",
+]
+reports = [
+    # Phase B2 report generators: deterministic PDF/DOCX/XLSX deliverables from engine results.
+    # reportlab (PDF), python-docx (DOCX), openpyxl (XLSX look-aheads), matplotlib (the S-curve +
+    # driver-tornado figures, rendered headless via the Agg backend). pypdf is only needed by the
+    # parse-back tests (it reads the rendered PDF back to assert the figures), so it lives in dev.
+    "reportlab>=4.0",
+    "python-docx>=1.1",
+    "openpyxl>=3.1",
+    "matplotlib>=3.7",
+]
+dev = [
+    "pytest>=8.0",
+    "hypothesis>=6.100",
+    "pytest-benchmark>=4.0",
+    "pytest-cov>=5.0",
+    "coverage>=7.5",
+    "ruff>=0.6",
+    "mpxj>=16",
+    "JPype1>=1.5",
+    "ifcopenshell>=0.7",
+    "ortools>=9.10",
+    "pymoo>=0.6",
+    # Ephemeral PostgreSQL for the test suite (ADR 0002 = PG is the system of record).
+    "testcontainers[postgres]>=4.0",
+    # API layer (Phase 6) + its test client.
+    "fastapi>=0.110",
+    "httpx>=0.27",
+    "pyjwt[crypto]>=2.8",
+    # A2: Redis job queue (ADR 0012) + a Redis testcontainer for its gate tests.
+    "redis>=5",
+    "prometheus-client>=0.20",
+    # B2 report suite + the parse-back test dep (pypdf reads the rendered PDF back).
+    "reportlab>=4.0",
+    "python-docx>=1.1",
+    "openpyxl>=3.1",
+    "pypdf>=4.0",
+]
+# V3 mutation testing — Linux/WSL only (mutmut 3.x: native Windows unsupported, issue #397) and atheris
+# (libFuzzer, Linux-only). Installed on the GPU/CI Linux lane, not the Windows dev box; Hypothesis (in dev,
+# above) carries the cross-platform fuzzing. See docs/specs/fuzz-mutation.md + BLOCKERS.md.
+mutation = [
+    "mutmut>=3.0",
+]
+# D1 supply-chain scanners — pinned so CI installs them deterministically (pip-audit queries OSV/PyPI;
+# cyclonedx-bom emits the CycloneDX SBOM). trivy is a Go binary installed separately on the CI runner.
+security = [
+    "pip-audit>=2.7",
+    "cyclonedx-bom>=4",
+    "bandit>=1.7",
+]
+
+[tool.bandit]
+# D2 SAST. Scan src/ only (tests legitimately use assert/subprocess fixtures). The CI gate runs at
+# MEDIUM severity + MEDIUM confidence (`bandit -ll -ii`): the genuine MEDIUM/HIGH findings are fixed
+# (rag MD5 usedforsecurity=False; llm urlopen scheme-checked; backup pickle is an operator-trusted
+# artifact, annotated # nosec); LOW idioms (intentional try/except-pass for hostile-input degradation
+# and optional-import guards) remain advisory.
+exclude_dirs = ["tests", "ui", ".venv"]
+
+[tool.mutmut]
+# Mutate the correctness-critical modules: the CPM kernel, DCMA-14, EVM/ES, the SRA/Bayesian risk engine,
+# the re-forecast loop, and the gated authoring validator. The runner is the fast functional subset whose
+# golden/contract tests encode those oracles, so a surviving mutant is a genuine test gap (not a slow run).
+# The mutation-score gate is pinned to the ACHIEVED number on the first Linux-lane run, then non-regression.
+paths_to_mutate = "src/scheduling_platform/cpm.py,src/scheduling_platform/dcma.py,src/scheduling_platform/evm.py,src/scheduling_platform/sra.py,src/scheduling_platform/bayes.py,src/scheduling_platform/reforecast.py,src/scheduling_platform/authoring.py"
+tests_dir = "tests/"
+runner = "python -m pytest -x -q -p no:faulthandler -m 'not benchmark and not slow and not eval' tests/cpm tests/dcma tests/evm tests/sra tests/bayes tests/reforecast tests/authoring"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+markers = [
+    "golden: hand-worked oracle tests with known-true answers",
+    "property: Hypothesis property-based invariants",
+    "benchmark: performance-budget tests (pytest-benchmark)",
+    "calibration: statistical calibration/backtest against public data",
+    "contract: audit/immutability/provenance guarantees",
+    "guardrail: adversarial / prompt-injection safety tests (LLM guardrails, ADR 0005)",
+    "eval: nightly, non-CI-gating real-model evaluation (skips without a configured model proxy)",
+    "slow: long-running, including extended runs over the full vendored fixture clone",
+]
+
+[tool.coverage.run]
+source = ["src"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+# Core modules must hit >=90% — enforced in CI, not here, to keep local runs flexible.
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"

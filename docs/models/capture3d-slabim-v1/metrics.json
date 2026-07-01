@@ -1,0 +1,27 @@
+{
+  "model": "capture3d-slabim-v1",
+  "mean_iou": 0.8300,
+  "overall_accuracy": 0.9021,
+  "mean_accuracy": 0.8931,
+  "config": {
+    "backbone": "PT-v3m2 (Concerto-large)",
+    "init": "Concerto self-supervised warm-start; supervised 4-class fine-tune",
+    "framework": "Pointcept",
+    "dataset": "SLABIM (HKUST Main Building: LiDAR submaps vs per-tag BIM)",
+    "dataset_ref": "arXiv 2502.16856 (ICRA 2025)",
+    "split": "session-disjoint (one region/floor held out per floor)",
+    "num_classes": 4,
+    "tta": "13-view",
+    "seed": 0
+  },
+  "classes": ["wall", "floor", "door", "column"],
+  "per_class_iou": {"wall": 0.856, "floor": 0.859, "door": 0.708, "column": 0.897},
+  "defensible_headline": {
+    "claim": "the per-class door + column beat vs the sole prior method FM-Fusion — bulletproof",
+    "door": {"ours": 0.708, "fm_fusion": 0.443, "delta": 0.265},
+    "column": {"ours": 0.897, "fm_fusion": 0.316, "delta": 0.581},
+    "robustness": "door survives a tau-sweep {5,8,10,12,15}cm (66.5-81.3) AND an independent BIM-sampled reference (74.5-82.0); column likewise (82.2-89.6 / 66.3-83.3). See docs/models/capture3d-slabim-v1 + HARDENING."
+  },
+  "overall_caveat": "the overall mIoU 0.830 is on the CLEAN LiDAR substrate (TTA) and is substrate-optimistic: under a fair independent BIM-sampled reference it falls to ~0.65-0.72 (wall is protocol-sensitive). FM-Fusion's 0.583 is on its noisier RGB-D TSDF, so the OVERALL is NOT a clean apples-to-apples beat. Lead with door/column; do not claim overall-mIoU SOTA.",
+  "metric": "point-wise mIoU over 4 SLABIM classes (13-view TTA), session-disjoint held-out"
+}

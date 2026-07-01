@@ -1,0 +1,7 @@
+# pnpm 10+ requires explicit allow-listing of dependency build/install scripts (a supply-chain guardrail).
+# Only these two trusted dev dependencies are permitted to run scripts; everything else is blocked.
+#   - esbuild: selects its platform-native binary (the bundler used by vite/vitest)
+#   - msw:     sets up the mock service worker used by the UI tests
+allowBuilds:
+  esbuild: true
+  msw: true

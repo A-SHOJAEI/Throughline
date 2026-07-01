@@ -1,0 +1,9 @@
+# Normalize all text to LF in the repo and on checkout — stops the CRLF churn on Windows.
+* text=auto eol=lf
+
+# Schedule/BIM source files are binary — never line-ending- or diff-munged.
+*.xer binary
+*.mpp binary
+*.mpx binary
+*.mpd binary
+*.ifc binary

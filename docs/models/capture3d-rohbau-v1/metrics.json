@@ -1,0 +1,31 @@
+{
+  "model": "capture3d-rohbau-v1",
+  "mean_iou": 0.5840,
+  "overall_accuracy": 0.9223,
+  "mean_accuracy": 0.7053,
+  "config": {
+    "backbone": "PT-v3m2 (Concerto-large)",
+    "init": "Concerto self-supervised warm-start (encoder); decoder + head fine-tuned",
+    "framework": "Pointcept",
+    "dataset": "Rohbau3D",
+    "dataset_doi": "10.1038/s41597-025-05827-7",
+    "split": "site-disjoint; val/test = held-out sites 02/09/12 (87 scenes), train = 413 scenes",
+    "num_classes": 18,
+    "loss": "CrossEntropy + Lovasz",
+    "grid_size_m": 0.02,
+    "tta": true,
+    "seed": 0,
+    "epochs": 100,
+    "device": "1x A100"
+  },
+  "classes": ["None", "Ceiling", "Slanted Ceiling", "Ceiling Cutout", "Floor", "Wall", "Drywall",
+              "Wall Cutout", "Parapet", "Beam", "Column", "Staircase", "Window Cutout", "Window",
+              "Door Rough Opening", "Facade Element", "Elevator Doors", "TGA"],
+  "per_class_iou": {
+    "Floor": 0.935, "Wall": 0.914, "Staircase": 0.838, "Window": 0.680, "Window Cutout": 0.601,
+    "Beam": 0.595, "TGA": 0.539, "Column": 0.521, "Elevator Doors": 0.471, "Drywall": 0.450,
+    "Door Rough Opening": 0.403, "Wall Cutout": 0.271, "Parapet": 0.060, "Facade Element": 0.002
+  },
+  "per_class_iou_note": "the named structural/element classes (the meaningful subset); the remaining classes (None/background and the rare ceiling sub-types) are folded into the pooled mean_iou. Numbers are the TTA test on the held-out sites.",
+  "metric": "point-wise mIoU over the 18 Rohbau3D classes (TTA), held-out site-disjoint test"
+}

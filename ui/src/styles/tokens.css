@@ -1,0 +1,244 @@
+/* ============================================================================
+   THROUGHLINE — Design Tokens (colors + type)
+   Ported verbatim from docs/design/design_handoff_throughline/colors_and_type.css
+   (the canonical token source of truth). Do not drift; edit the hand-off + re-port.
+   ============================================================================ */
+
+:root {
+  /* 1. CORE NEUTRAL RAMP — cool slate with a faint blue cast (drafting paper → ink) */
+  --n-0:   #ffffff;
+  --n-25:  #fafbfc;
+  --n-50:  #f4f6f8;
+  --n-100: #e9edf1;
+  --n-150: #dde3e9;
+  --n-200: #cdd5dd;
+  --n-300: #aab4bf;
+  --n-400: #7d8995;
+  --n-500: #5b6672;
+  --n-600: #44505b;
+  --n-700: #303a44;
+  --n-800: #1e262e;
+  --n-900: #121821;
+
+  /* 2. PRIMARY — steel azure */
+  --primary-50:  #eaf1fb;
+  --primary-100: #d2e2f6;
+  --primary-200: #a9c6ee;
+  --primary-300: #75a3e3;
+  --primary-400: #4582dd;
+  --primary-500: #2a6fdb;
+  --primary-600: #1f5cc0;
+  --primary-700: #19499b;
+  --primary-800: #163d80;
+  --primary-900: #11305f;
+
+  /* 3. SEMANTIC — schedule health & status */
+  --ok-50:  #e7f5ee;
+  --ok-100: #c5e8d5;
+  --ok-500: #1f8a5b;
+  --ok-600: #18764d;
+  --ok-700: #115c3c;
+
+  --warn-50:  #fbf2e0;
+  --warn-100: #f6e1b8;
+  --warn-500: #c77d14;
+  --warn-600: #a9670d;
+  --warn-700: #855009;
+
+  --bad-50:  #fbece9;
+  --bad-100: #f6d2cb;
+  --bad-500: #c33b29;
+  --bad-600: #a62f1f;
+  --bad-700: #842417;
+
+  /* Critical path — its own red thread (distinct from "bad") */
+  --crit-500: #d1342b;
+  --crit-600: #b3271f;
+  --crit-bg:  #fdeceb;
+
+  /* Negative float — the most severe schedule alarm */
+  --negfloat-500: #8e1d16;
+  --negfloat-bg:  #f7e0dd;
+
+  /* 4. PROBABILITY / CONFIDENCE — sequential blue for P10→P90 fans */
+  --prob-p10: #c5d8f3;
+  --prob-p50: #5a8fe0;
+  --prob-p80: #2a6fdb;
+  --prob-p90: #163d80;
+  --prob-band: rgba(42, 111, 219, 0.12);
+
+  /* 5. CRITICALITY HEAT — cool (low) → warm (high) */
+  --heat-0: #eef2f6;
+  --heat-1: #cfe0d9;
+  --heat-2: #e8dcb0;
+  --heat-3: #e6b15e;
+  --heat-4: #d9722f;
+  --heat-5: #b3271f;
+
+  /* 6. CATEGORICAL — trades / disciplines / WBS branches */
+  --cat-1: #2a6fdb;
+  --cat-2: #2a9d8f;
+  --cat-3: #c77d14;
+  --cat-4: #7b5ea7;
+  --cat-5: #1f8a5b;
+  --cat-6: #c0556b;
+  --cat-7: #4a6d8c;
+  --cat-8: #8a8d2f;
+
+  /* 7. SEMANTIC SURFACE / TEXT / BORDER ALIASES (light theme = default) */
+  --bg-canvas:    var(--n-25);
+  --bg-surface:   var(--n-0);
+  --bg-sunken:    var(--n-50);
+  --bg-hover:     var(--n-100);
+  --bg-active:    var(--n-150);
+  --bg-selected:  var(--primary-50);
+
+  --fg-1: var(--n-800);
+  --fg-2: var(--n-600);
+  --fg-3: var(--n-500);
+  --fg-4: var(--n-400);
+  --fg-on-primary: #ffffff;
+  --fg-link: var(--primary-600);
+
+  --border-1: var(--n-200);
+  --border-2: var(--n-150);
+  --border-3: var(--n-300);
+  --border-focus: var(--primary-500);
+
+  /* 8. ELEVATION — borders over float */
+  --shadow-0: none;
+  --shadow-1: 0 1px 2px rgba(18, 24, 33, 0.06), 0 0 0 1px rgba(18, 24, 33, 0.04);
+  --shadow-2: 0 2px 4px rgba(18, 24, 33, 0.07), 0 1px 2px rgba(18, 24, 33, 0.05);
+  --shadow-3: 0 6px 16px rgba(18, 24, 33, 0.10), 0 1px 3px rgba(18, 24, 33, 0.06);
+  --shadow-4: 0 16px 40px rgba(18, 24, 33, 0.16), 0 2px 6px rgba(18, 24, 33, 0.08);
+  --ring-focus: 0 0 0 3px rgba(42, 111, 219, 0.30);
+
+  /* 9. RADII */
+  --r-xs: 3px;
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 8px;
+  --r-xl: 12px;
+  --r-pill: 999px;
+
+  /* 10. SPACING — 4px base grid */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+  --sp-16: 64px;
+
+  /* 11. TYPOGRAPHY — IBM Plex superfamily */
+  --font-sans:  'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono:  'IBM Plex Mono', ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, monospace;
+  --font-serif: 'IBM Plex Serif', ui-serif, Georgia, 'Times New Roman', serif;
+
+  --ts-micro: 11px;
+  --ts-xs:    12px;
+  --ts-sm:    13px;
+  --ts-base:  14px;
+  --ts-md:    16px;
+  --ts-lg:    18px;
+  --ts-xl:    20px;
+  --ts-2xl:   24px;
+  --ts-3xl:   30px;
+  --ts-4xl:   38px;
+  --ts-5xl:   48px;
+
+  --lh-tight:   1.15;
+  --lh-snug:    1.3;
+  --lh-normal:  1.5;
+  --lh-relaxed: 1.65;
+
+  --tracking-caps: 0.08em;
+  --tracking-tight: -0.01em;
+}
+
+[data-theme="dark"] {
+  --bg-canvas:   #0d1218;
+  --bg-surface:  #151c24;
+  --bg-sunken:   #10161d;
+  --bg-hover:    #1d2630;
+  --bg-active:   #26313c;
+  --bg-selected: #16284a;
+
+  --fg-1: #eef2f6;
+  --fg-2: #c2ccd6;
+  --fg-3: #8e9aa6;
+  --fg-4: #647280;
+  --fg-link: var(--primary-300);
+
+  --border-1: #283139;
+  --border-2: #1e262e;
+  --border-3: #36424d;
+
+  --shadow-1: 0 1px 2px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.04);
+  --shadow-2: 0 2px 6px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.04);
+  --shadow-3: 0 8px 22px rgba(0,0,0,0.55);
+  --shadow-4: 0 18px 46px rgba(0,0,0,0.6);
+
+  --primary-500: #4582dd;
+  --primary-600: #5a8fe0;
+  --primary-50:  rgba(69, 130, 221, 0.18);
+  --primary-100: rgba(69, 130, 221, 0.26);
+  --primary-200: rgba(69, 130, 221, 0.40);
+  --primary-700: #9bc0f5;
+
+  --ok-50:  rgba(31, 138, 91, 0.18);
+  --ok-100: rgba(31, 138, 91, 0.34);
+  --ok-600: #57c089;
+  --ok-700: #84d6ab;
+
+  --warn-50:  rgba(199, 125, 20, 0.20);
+  --warn-100: rgba(199, 125, 20, 0.36);
+  --warn-600: #e0a64a;
+  --warn-700: #ecbd73;
+
+  --bad-50:  rgba(195, 59, 41, 0.20);
+  --bad-100: rgba(195, 59, 41, 0.38);
+  --bad-500: #d8503e;
+  --bad-600: #ec8273;
+  --bad-700: #f2a99c;
+
+  --crit-500: #e0584c;
+  --crit-600: #f0a99c;
+  --crit-bg:  rgba(209, 52, 43, 0.24);
+
+  --negfloat-500: #f0a99c;
+  --negfloat-bg:  rgba(142, 29, 22, 0.40);
+}
+
+.tl {
+  font-family: var(--font-sans);
+  font-size: var(--ts-base);
+  line-height: var(--lh-normal);
+  color: var(--fg-2);
+  background: var(--bg-canvas);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.tl-data {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums slashed-zero;
+  font-size: var(--ts-sm);
+  color: var(--fg-1);
+}
+.tl-prose {
+  font-family: var(--font-serif);
+  font-size: var(--ts-md);
+  line-height: var(--lh-relaxed);
+  color: var(--fg-1);
+}
+.tl-eyebrow {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: var(--ts-micro);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--fg-3);
+}

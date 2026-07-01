@@ -1,0 +1,320 @@
+/* ============================================================================
+   THROUGHLINE — Design Tokens (colors + type)
+   AI-native construction scheduling & project-control platform.
+   ----------------------------------------------------------------------------
+   Aesthetic: engineering-precise / institutional-trust. Calm, dense, gridded,
+   defensible. Numbers are first-class — everything quantitative is set in mono
+   with tabular figures. Color is mostly cool/neutral; saturated color is
+   reserved for SEMANTIC meaning (schedule health, risk, criticality, float).
+
+   Load order: link IBM Plex (Sans / Mono / Serif) before this file, then this
+   file, then your component styles.
+
+   @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap');
+   ============================================================================ */
+
+:root {
+  /* ---------------------------------------------------------------------------
+     1. CORE NEUTRAL RAMP — cool slate with a faint blue cast (drafting paper → ink)
+     --------------------------------------------------------------------------- */
+  --n-0:   #ffffff;   /* pure white — raised surfaces, input fills */
+  --n-25:  #fafbfc;   /* app canvas (subtle) */
+  --n-50:  #f4f6f8;   /* sunken panels, table zebra */
+  --n-100: #e9edf1;   /* hairline fills, hover wash */
+  --n-150: #dde3e9;   /* strong fills */
+  --n-200: #cdd5dd;   /* default borders */
+  --n-300: #aab4bf;   /* disabled, dividers on color */
+  --n-400: #7d8995;   /* icon idle, placeholder */
+  --n-500: #5b6672;   /* secondary / muted text */
+  --n-600: #44505b;   /* body text on light */
+  --n-700: #303a44;   /* strong text */
+  --n-800: #1e262e;   /* headings, ink */
+  --n-900: #121821;   /* deepest ink, dark surfaces */
+
+  /* ---------------------------------------------------------------------------
+     2. PRIMARY — steel azure. Trust, calm authority. Never purple, never neon.
+     --------------------------------------------------------------------------- */
+  --primary-50:  #eaf1fb;
+  --primary-100: #d2e2f6;
+  --primary-200: #a9c6ee;
+  --primary-300: #75a3e3;
+  --primary-400: #4582dd;
+  --primary-500: #2a6fdb;   /* PRIMARY — actions, links, selection */
+  --primary-600: #1f5cc0;
+  --primary-700: #19499b;
+  --primary-800: #163d80;
+  --primary-900: #11305f;
+
+  /* ---------------------------------------------------------------------------
+     3. SEMANTIC — schedule health & status. Calm, never candy.
+     --------------------------------------------------------------------------- */
+  /* On-track / pass / healthy */
+  --ok-50:  #e7f5ee;
+  --ok-100: #c5e8d5;
+  --ok-500: #1f8a5b;
+  --ok-600: #18764d;
+  --ok-700: #115c3c;
+
+  /* Caution / near-critical / marginal — also the "construction amber" accent */
+  --warn-50:  #fbf2e0;
+  --warn-100: #f6e1b8;
+  --warn-500: #c77d14;
+  --warn-600: #a9670d;
+  --warn-700: #855009;
+
+  /* Slip / fail / off-track */
+  --bad-50:  #fbece9;
+  --bad-100: #f6d2cb;
+  --bad-500: #c33b29;
+  --bad-600: #a62f1f;
+  --bad-700: #842417;
+
+  /* Critical path — the schedule's defining red thread (distinct from "bad") */
+  --crit-500: #d1342b;
+  --crit-600: #b3271f;
+  --crit-bg:  #fdeceb;
+
+  /* Negative float — the most severe schedule alarm (deep, unmistakable) */
+  --negfloat-500: #8e1d16;
+  --negfloat-bg:  #f7e0dd;
+
+  /* ---------------------------------------------------------------------------
+     4. PROBABILITY / CONFIDENCE — sequential blue for P10→P90 fans, EV bands.
+     --------------------------------------------------------------------------- */
+  --prob-p10: #c5d8f3;   /* optimistic tail (light) */
+  --prob-p50: #5a8fe0;   /* median */
+  --prob-p80: #2a6fdb;   /* commitment line */
+  --prob-p90: #163d80;   /* conservative tail (deep) */
+  --prob-band: rgba(42, 111, 219, 0.12);   /* fill under the fan */
+
+  /* ---------------------------------------------------------------------------
+     5. CRITICALITY HEAT — for criticality-index / tornado / sensitivity views.
+        Cool (low) → warm (high). Sequential, colorblind-considerate.
+     --------------------------------------------------------------------------- */
+  --heat-0: #eef2f6;   /* ~0 */
+  --heat-1: #cfe0d9;
+  --heat-2: #e8dcb0;
+  --heat-3: #e6b15e;
+  --heat-4: #d9722f;
+  --heat-5: #b3271f;   /* ~1.0 */
+
+  /* ---------------------------------------------------------------------------
+     6. CATEGORICAL — trades / disciplines / WBS branches. Muted, professional.
+     --------------------------------------------------------------------------- */
+  --cat-1: #2a6fdb;   /* blue */
+  --cat-2: #2a9d8f;   /* teal */
+  --cat-3: #c77d14;   /* amber */
+  --cat-4: #7b5ea7;   /* violet */
+  --cat-5: #1f8a5b;   /* green */
+  --cat-6: #c0556b;   /* rose */
+  --cat-7: #4a6d8c;   /* steel */
+  --cat-8: #8a8d2f;   /* olive */
+
+  /* ---------------------------------------------------------------------------
+     7. SEMANTIC SURFACE / TEXT / BORDER ALIASES (light theme = default)
+     --------------------------------------------------------------------------- */
+  --bg-canvas:    var(--n-25);    /* app background */
+  --bg-surface:   var(--n-0);     /* cards, panels, rows */
+  --bg-sunken:    var(--n-50);    /* wells, code, secondary panels */
+  --bg-hover:     var(--n-100);
+  --bg-active:    var(--n-150);
+  --bg-selected:  var(--primary-50);
+
+  --fg-1: var(--n-800);   /* primary text / headings */
+  --fg-2: var(--n-600);   /* body */
+  --fg-3: var(--n-500);   /* secondary / muted */
+  --fg-4: var(--n-400);   /* placeholder / disabled / faint */
+  --fg-on-primary: #ffffff;
+  --fg-link: var(--primary-600);
+
+  --border-1: var(--n-200);   /* default hairline */
+  --border-2: var(--n-150);   /* subtle */
+  --border-3: var(--n-300);   /* strong / input focus-ring base */
+  --border-focus: var(--primary-500);
+
+  /* ---------------------------------------------------------------------------
+     8. ELEVATION — restrained. Dense tools favor borders over float.
+     --------------------------------------------------------------------------- */
+  --shadow-0: none;
+  --shadow-1: 0 1px 2px rgba(18, 24, 33, 0.06), 0 0 0 1px rgba(18, 24, 33, 0.04);
+  --shadow-2: 0 2px 4px rgba(18, 24, 33, 0.07), 0 1px 2px rgba(18, 24, 33, 0.05);
+  --shadow-3: 0 6px 16px rgba(18, 24, 33, 0.10), 0 1px 3px rgba(18, 24, 33, 0.06);
+  --shadow-4: 0 16px 40px rgba(18, 24, 33, 0.16), 0 2px 6px rgba(18, 24, 33, 0.08);
+  --ring-focus: 0 0 0 3px rgba(42, 111, 219, 0.30);
+
+  /* ---------------------------------------------------------------------------
+     9. RADII — tight & technical. Nothing pill-soft except true pills (chips).
+     --------------------------------------------------------------------------- */
+  --r-xs: 3px;
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 8px;
+  --r-xl: 12px;
+  --r-pill: 999px;
+
+  /* ---------------------------------------------------------------------------
+     10. SPACING — 4px base grid.
+     --------------------------------------------------------------------------- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+  --sp-16: 64px;
+
+  /* ---------------------------------------------------------------------------
+     11. TYPOGRAPHY — IBM Plex superfamily
+     --------------------------------------------------------------------------- */
+  --font-sans:  'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono:  'IBM Plex Mono', ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, monospace;
+  --font-serif: 'IBM Plex Serif', ui-serif, Georgia, 'Times New Roman', serif;
+
+  /* type scale (px) — precise, dense-tool oriented */
+  --ts-micro: 11px;   /* eyebrow caps, table sublabels */
+  --ts-xs:    12px;   /* data-sm, captions, dense table cells */
+  --ts-sm:    13px;   /* default UI text, controls */
+  --ts-base:  14px;   /* body */
+  --ts-md:    16px;   /* emphasized body */
+  --ts-lg:    18px;
+  --ts-xl:    20px;
+  --ts-2xl:   24px;
+  --ts-3xl:   30px;
+  --ts-4xl:   38px;
+  --ts-5xl:   48px;
+
+  --lh-tight:   1.15;
+  --lh-snug:    1.3;
+  --lh-normal:  1.5;
+  --lh-relaxed: 1.65;
+
+  --tracking-caps: 0.08em;   /* eyebrows / micro caps */
+  --tracking-tight: -0.01em; /* large display */
+}
+
+/* ============================================================================
+   DARK THEME — ops / terminal contexts (apply [data-theme="dark"] on a root)
+   ============================================================================ */
+[data-theme="dark"] {
+  --bg-canvas:   #0d1218;
+  --bg-surface:  #151c24;
+  --bg-sunken:   #10161d;
+  --bg-hover:    #1d2630;
+  --bg-active:   #26313c;
+  --bg-selected: #16284a;
+
+  --fg-1: #eef2f6;
+  --fg-2: #c2ccd6;
+  --fg-3: #8e9aa6;
+  --fg-4: #647280;
+  --fg-link: var(--primary-300);
+
+  --border-1: #283139;
+  --border-2: #1e262e;
+  --border-3: #36424d;
+
+  --shadow-1: 0 1px 2px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.04);
+  --shadow-2: 0 2px 6px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.04);
+  --shadow-3: 0 8px 22px rgba(0,0,0,0.55);
+  --shadow-4: 0 18px 46px rgba(0,0,0,0.6);
+
+  --primary-500: #4582dd;
+  --primary-600: #5a8fe0;
+
+  /* semantic tints re-tuned for dark surfaces (the light -50 fills would glare) */
+  --primary-50:  rgba(69, 130, 221, 0.18);
+  --primary-100: rgba(69, 130, 221, 0.26);
+  --primary-200: rgba(69, 130, 221, 0.40);
+  --primary-700: #9bc0f5;
+
+  --ok-50:  rgba(31, 138, 91, 0.18);
+  --ok-100: rgba(31, 138, 91, 0.34);
+  --ok-600: #57c089;
+  --ok-700: #84d6ab;
+
+  --warn-50:  rgba(199, 125, 20, 0.20);
+  --warn-100: rgba(199, 125, 20, 0.36);
+  --warn-600: #e0a64a;
+  --warn-700: #ecbd73;
+
+  --bad-50:  rgba(195, 59, 41, 0.20);
+  --bad-100: rgba(195, 59, 41, 0.38);
+  --bad-500: #d8503e;
+  --bad-600: #ec8273;
+  --bad-700: #f2a99c;
+
+  --crit-500: #e0584c;
+  --crit-600: #f0a99c;
+  --crit-bg:  rgba(209, 52, 43, 0.24);
+
+  --negfloat-500: #f0a99c;
+  --negfloat-bg:  rgba(142, 29, 22, 0.40);
+}
+
+/* ============================================================================
+   SEMANTIC ELEMENT STYLES — opt-in helpers (use on a scoped root, e.g. .tl)
+   These describe the "house style"; components may compose tokens directly.
+   ============================================================================ */
+.tl {
+  font-family: var(--font-sans);
+  font-size: var(--ts-base);
+  line-height: var(--lh-normal);
+  color: var(--fg-2);
+  background: var(--bg-canvas);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "cv05" 1, "ss03" 1; /* plex: single-story a, etc. */
+}
+
+.tl h1, .tl-h1 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: var(--ts-4xl);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--fg-1);
+}
+.tl h2, .tl-h2 {
+  font-weight: 600;
+  font-size: var(--ts-2xl);
+  line-height: var(--lh-snug);
+  color: var(--fg-1);
+}
+.tl h3, .tl-h3 {
+  font-weight: 600;
+  font-size: var(--ts-lg);
+  line-height: var(--lh-snug);
+  color: var(--fg-1);
+}
+.tl-eyebrow {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: var(--ts-micro);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+.tl p, .tl-body { font-size: var(--ts-base); line-height: var(--lh-normal); color: var(--fg-2); }
+.tl small, .tl-caption { font-size: var(--ts-xs); color: var(--fg-3); }
+
+/* MONO — the data voice. Tabular figures everywhere a number can change width. */
+.tl-data, .tl code, .tl kbd {
+  font-family: var(--font-mono);
+  font-feature-settings: "tnum" 1, "zero" 1;   /* tabular, slashed zero */
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+.tl-data { font-size: var(--ts-sm); color: var(--fg-1); }
+
+/* SERIF — reserved for formal claim/variance narrative documents only. */
+.tl-prose {
+  font-family: var(--font-serif);
+  font-size: var(--ts-md);
+  line-height: var(--lh-relaxed);
+  color: var(--fg-1);
+}
+
+a, .tl-link { color: var(--fg-link); text-decoration: none; }
+a:hover, .tl-link:hover { text-decoration: underline; }

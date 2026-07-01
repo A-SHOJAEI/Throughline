@@ -1,0 +1,103 @@
+name: Security
+
+# D1 supply-chain lane: scan Python + JS dependencies for known CVEs, emit a CycloneDX SBOM per ecosystem,
+# and scan the repo + container images with trivy. A vulnerable or tampered dependency fails the build.
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"   # weekly re-scan so newly-disclosed CVEs surface even without a push
+
+jobs:
+  python-deps:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Install the SHIPPED runtime (base + import + optimize + api + reports) so the audit covers the deps
+      # the product actually runs (fastapi, pyjwt, mpxj, ortools, reportlab, …) — not just the scanners.
+      # The GPU-only extras (capture, capture-ml/torch) are audited on the GPU lane (see torch note below).
+      - run: pip install -e ".[import,optimize,api,reports,security]"
+      - name: pip-audit (fail on any known vulnerability)
+        # NOT --strict: the editable root `scheduling-platform` is not on PyPI, so --strict would error on
+        # every run regardless of vulnerabilities. --skip-editable skips only that un-resolvable root (the
+        # skip is printed, not hidden); a real CVE in any resolvable dep still exits non-zero and fails.
+        run: pip-audit --skip-editable --progress-spinner off
+      - name: Generate + upload CycloneDX SBOM (Python)
+        # Snapshot of the installed runtime tree; uploaded as a build artifact (committed copy is a dev
+        # snapshot validated by tests/security). Not diff-gated: the component set depends on the install.
+        run: |
+          python -m cyclonedx_py environment "$(python -c 'import sys; print(sys.prefix)')" \
+            --pyproject pyproject.toml --output-reproducible --output-format JSON \
+            -o sbom-python-ci.cdx.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sbom-python
+          path: sbom-python-ci.cdx.json
+
+  sast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[security]" semgrep
+      - name: bandit (fail on MEDIUM+ severity/confidence)
+        run: bandit -c pyproject.toml -r src/scheduling_platform -ll -ii
+      - name: semgrep (python + security-audit rulesets)
+        run: semgrep scan --config p/python --config p/security-audit --error src/scheduling_platform
+
+  js-deps:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: pnpm
+          cache-dependency-path: ui/pnpm-lock.yaml
+      - name: pnpm install (frozen lockfile)
+        working-directory: ui
+        run: pnpm install --frozen-lockfile
+      - name: pnpm audit (fail on any known vulnerability)
+        working-directory: ui
+        run: pnpm audit
+      - name: Generate CycloneDX SBOM (npm)
+        working-directory: ui
+        run: pnpm dlx @cyclonedx/cyclonedx-npm --output-format JSON --output-file sbom-npm.cdx.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sbom-npm
+          path: ui/sbom-npm.cdx.json
+
+  containers:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        # scan both container build contexts (./Dockerfile = API, ./ui/Dockerfile = UI)
+        target: [{ name: api, dockerfile: Dockerfile, context: "." },
+                 { name: ui, dockerfile: ui/Dockerfile, context: "ui" }]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build ${{ matrix.target.name }} image
+        run: docker build -f ${{ matrix.target.dockerfile }} -t throughline-${{ matrix.target.name }}:scan ${{ matrix.target.context }}
+      - name: Trivy image scan (fail on HIGH/CRITICAL)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: throughline-${{ matrix.target.name }}:scan
+          severity: HIGH,CRITICAL
+          exit-code: "1"
+          ignore-unfixed: true
+      - name: Trivy filesystem scan (misconfig + secrets)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: fs
+          scan-ref: ${{ matrix.target.context }}
+          scanners: misconfig,secret
+          severity: HIGH,CRITICAL
+          exit-code: "1"
